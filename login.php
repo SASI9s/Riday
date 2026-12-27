@@ -3,7 +3,6 @@ session_start();
 
 include("Datb.php");
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-// نتاكد لو ان الفورم انرسل اذا تم ضغط زر تسجيل الدخول
 
 $username = $_POST['username'];
 $password = $_POST['password'];
@@ -11,15 +10,12 @@ $sql_parent = "SELECT * FROM parents WHERE username='$username' AND password='$p
 
 $r_parent = mysqli_query($conn, $sql_parent);
 
-// ننفذ الاستعلام على قاعدة البيانات ونخزن النتيجة
-   
+
 if ($r_parent && mysqli_num_rows($r_parent) > 0) {
 
-//نتأكد إن الاستعلام اشتغل + فيه مستخدم موجود فعلا
 
  $row = mysqli_fetch_assoc($r_parent);
-// نجيب بيانات المستخدم بشكل مصفوفه عشان نستخدمها
-       
+
 $_SESSION['parent_id'] = $row['parent_id'];
 $_SESSION['parent_name'] = $row['parent_name'];
 $_SESSION['parent_username'] = $row['username'];
@@ -60,7 +56,7 @@ if ($r_driver && mysqli_num_rows($r_driver) > 0) {
 </div>
 
  <form class="login-form" method="POST" action="">
-        
+
  <div class="input-wrap">
  <i class="fa-solid fa-user input-icon"></i>
  <input type="text" name="username" class="login-input" placeholder="اسم المستخدم" required>
