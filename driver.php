@@ -1,8 +1,7 @@
 <?php
 session_start();
-// بدء session عشان نعرف السائق اللي داخل
 
-// إذا ما فيه تسجيل دخول نرجعه لصفحة الدخول
+
 if (!isset($_SESSION['driver_username'])) {
 header("Location: login.php");
 exit();
@@ -10,35 +9,28 @@ exit();
 
 include("Datb.php");
 $db = $conn;
-// الاتصال بقاعدة البيانات
 
-// اسم المستخدم من session
 $driver_username = $_SESSION['driver_username'];
 
-// جلب اسم السائق من قاعدة البيانات
+
 $driver_query = $db->query("SELECT driver_name FROM driver WHERE driver_username = '$driver_username'");
 
 $driver_name = ($driver_query && $driver_query->num_rows > 0)
 ? $driver_query->fetch_assoc()['driver_name']
 : 'كابتن';
-// إذا ما لقينا اسم نخليه افتراضي "كابتن"
 
-//  تحديث حالة الباص 
 if (isset($_POST['update_bus_status'])) {
 
  $new_status = $_POST['status_value'];
-// الحالة الجديدة (مثلاً في الطريق / وصل)
 
 $check_bus = $db->query("SELECT * FROM bus_status WHERE driver_username = '$driver_username'");
 
 if ($check_bus && $check_bus->num_rows > 0) {
- // إذا فيه سجل مسبق → نحدثه
 
  $db->query("UPDATE bus_status 
  SET status = '$new_status', updated_at = NOW()
 WHERE driver_username = '$driver_username'");
     } else {
- // إذا ما فيه → نسوي إدخال جديد
 
  $db->query("INSERT INTO bus_status (driver_username, status, updated_at)
    VALUES ('$driver_username', '$new_status', NOW())");
@@ -48,13 +40,11 @@ WHERE driver_username = '$driver_username'");
     exit();
 }
 
-// تحديث حالة الصعود 
 if (isset($_POST['update_boarded'])) {
 
     $student_id = $_POST['student_id'];
     $current_val = $_POST['current_val'];
 
-    // نقلب الحالة (0 ↔ 1)
     $new_val = ($current_val == 1) ? 0 : 1;
 
     $db->query("UPDATE daily_status 
@@ -66,7 +56,6 @@ if (isset($_POST['update_boarded'])) {
     exit();
 }
 
-// حالة الباص الحالية 
 $bus_res = $db->query("SELECT status FROM bus_status 
 WHERE driver_username = '$driver_username'
  ORDER BY updated_at DESC LIMIT 1");
@@ -74,9 +63,7 @@ WHERE driver_username = '$driver_username'
 $bus = $bus_res ? $bus_res->fetch_assoc() : null;
 
 $current_bus_status = isset($bus['status']) ? trim($bus['status']) : 'في الطريق';
-// إذا ما فيه بيانات نخليها "في الطريق"
 
-//  جلب الطلاب 
 $query = "SELECT 
 s.student_id, 
 s.student_name, 
@@ -93,9 +80,7 @@ AND d.status_date = CURDATE()
 WHERE p.driver_username = '$driver_username'";
 
 $students = $db->query($query);
-// قائمة الطلاب الخاصة بهذا السائق
 
-// عدد الحضور 
 $att_count = $db->query("
 SELECT COUNT(*) as t 
 FROM daily_status d
@@ -105,9 +90,7 @@ WHERE d.attendance_status = 'حاضر'
 AND d.status_date = CURDATE()
 AND p.driver_username = '$driver_username'
 ")->fetch_assoc()['t'] ?? 0;
-// عدد الطلاب الحاضرين اليوم
 
-//  عدد الصاعدين للباص 
 $brd_count = $db->query("
 SELECT COUNT(*) as t 
 FROM daily_status d
@@ -118,7 +101,6 @@ AND d.attendance_status = 'حاضر'
 AND d.status_date = CURDATE()
 AND p.driver_username = '$driver_username'
 ")->fetch_assoc()['t'] ?? 0;
-// عدد الطلاب اللي ركبوا الباص اليوم
 ?>
 
 
@@ -259,7 +241,7 @@ class="board-btn <?= ($boarded == 1) ? 'btn-boarded' : 'btn-not-boarded' ?>"
 <div class="footer-stats" style="display: flex; gap: 20px; padding: 20px;">
 
 <div class="stat-box" style="flex: 1; padding: 15px; border-radius: 8px; font-size: 18px; font-weight: bold; text-align: center; background:#A3DEAC; color:black;">
- 
+
 الحاضرين: <?= $att_count ?> <i class="fa-solid fa-users" style="margin-right: 5px;"></i>
 
 </div>
