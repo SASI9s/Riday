@@ -1,11 +1,8 @@
 <?php
-// بدء الجلسة
 session_start();
 
-// الاتصال بقاعدة البيانات
 include("Datb.php");
 
-// تسجيل الخروج
 if (isset($_GET['logout'])) {
 session_unset();
 session_destroy();
@@ -13,31 +10,25 @@ header("Location: login.php");
 exit();
 }
 
-// حماية الصفحة
 if (!isset($_SESSION['parent_id'])) {
 header("Location: login.php");
 exit();
 }
 
-// بيانات ولي الأمر وتاريخ اليوم
 $parent_id = $_SESSION['parent_id'];
 $today = date("Y-m-d");
 
-// تحديث حالة الطالب
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['student_id'], $_POST['attendance_status'])) {
 $student_id = (int)$_POST['student_id'];
 $attendance_status = trim($_POST['attendance_status']);
 
-// التأكد من الحالة
 if ($attendance_status == "حاضر" || $attendance_status == "غائب") {
 
-// التحقق هل الحالة موجودة مسبقا
 $check = mysqli_prepare($conn, "SELECT 1 FROM daily_status WHERE student_id=? AND parent_id=? AND status_date=?");
 mysqli_stmt_bind_param($check, "iis", $student_id, $parent_id, $today);
 mysqli_stmt_execute($check);
 $exists = mysqli_num_rows(mysqli_stmt_get_result($check)) > 0;
 
-// تحديث أو إضافة
  if ($exists) {
  $stmt = mysqli_prepare($conn, "UPDATE daily_status SET attendance_status=? WHERE student_id=? AND parent_id=? AND status_date=?");
    mysqli_stmt_bind_param($stmt, "siis", $attendance_status, $student_id, $parent_id, $today);
@@ -46,32 +37,26 @@ $exists = mysqli_num_rows(mysqli_stmt_get_result($check)) > 0;
    mysqli_stmt_bind_param($stmt, "iiss", $student_id, $parent_id, $today, $attendance_status);
  }
 
-// تنفيذ
  mysqli_stmt_execute($stmt);
 
-// تحديث الصفحة
 header("Location: parent.php");
 exit();
     }
 }
 
-// جلب بيانات ولي الأمر
 $stmt = mysqli_prepare($conn, "SELECT * FROM parents WHERE parent_id=?");
 mysqli_stmt_bind_param($stmt, "i", $parent_id);
 mysqli_stmt_execute($stmt);
 $parent = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
-// اسم ولي الأمر والسائق
 $parent_name = $parent['parent_name'] ;
 $driver_username = $parent['driver_username'] ?? '';
 
-// جلب الطلاب
 $stmt = mysqli_prepare($conn, "SELECT * FROM students WHERE parent_id=?");
 mysqli_stmt_bind_param($stmt, "i", $parent_id);
 mysqli_stmt_execute($stmt);
 $students_result = mysqli_stmt_get_result($stmt);
 
-// بيانات السائق 
 $stmt = mysqli_prepare($conn, "SELECT * FROM driver WHERE driver_username=?");
 mysqli_stmt_bind_param($stmt, "s", $driver_username);
 mysqli_stmt_execute($stmt);
@@ -81,7 +66,6 @@ $driver_name = $driver['driver_name'];
 $driver_phone = $driver['phone'];
 $bus_plate = $driver['bus_plate'];
 
-// حالة الباص
 $current_bus_status = 'لم تحدث الحالة';
 $bus_updated_at = '';
 
