@@ -1,36 +1,26 @@
 <?php
 include("Datb.php");
-// ربط قاعدة البيانات
 $message = "";
-// متغير لعرض الرسائل (خطأ أو تنبيه)
 if(isset($_POST['register'])){
-// يتأكد أن زر إنشاء حساب انضغط
 
 $driver_name = $_POST['driver_name'];
 $driver_username  = $_POST['driver_username'];
 $driver_password  = $_POST['driver_password'];
 $bus_plate  = $_POST['bus_plate'];
 $phone  = $_POST['phone'];
-// أخذ بيانات السائق من الفورم
 
-// التحقق إذا اسم المستخدم موجود مسبقًا
 $check_query = "SELECT * FROM driver WHERE driver_username = '$driver_username'";
 $result = mysqli_query($conn, $check_query);
 if(mysqli_num_rows($result) > 0){
-// إذا فيه مستخدم بنفس اسم المستخدم
 $message = "يجب تغيير اسم المستخدم!";
-// عرض رسالة خطأ
  } else {
 
- // إذا الاسم غير موجود → نضيف حساب جديد
  $query = "INSERT INTO driver (driver_name, driver_username, driver_password, bus_plate, phone)
  VALUES ('$driver_name','$driver_username','$driver_password','$bus_plate','$phone')";
- 
+
 if(mysqli_query($conn, $query)){
-// إذا نجح الإدخال
 
 header("Location: Login.php");
- // تحويل المستخدم لصفحة تسجيل الدخول
 
  exit();
         }
