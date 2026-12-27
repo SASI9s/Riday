@@ -22,7 +22,7 @@ h1 {
 .user-type {
     margin-bottom: 25px;
 }
-/* حقل التبديل*/
+
 .user-type button {
     width: 150px;
     padding: 10px;
@@ -61,20 +61,20 @@ h1 {
 .driver.active {
     border: 3px solid #bb6809;
 }
-/* الحقول */
+
 .input-box{
     position: relative;
     margin-bottom: 15px;
 }
 .input-box input{
     width: 100%;
-    padding: 12px 45px 12px 12px; /* مسافة لليمين   */
+    padding: 12px 45px 12px 12px; 
     border: 1px solid #ccc;
     border-radius: 6px;
     background: #f7f7f7;
     font-size: 14px;
 }
-.input-box select {/*قائمه الابناء*/
+.input-box select {
     width: 100%;
     padding: 12px 45px 12px 12px;
     border: 1px solid #ccc;
@@ -86,7 +86,7 @@ h1 {
 }
 .input-box i{
     position: absolute;
-    right: 15px;   /* مكان الأيقونة */
+    right: 15px;   
     top: 50%;
     transform: translateY(-50%);
     color: #6d6e70; 
@@ -105,7 +105,7 @@ h1 {
 .create-btn:hover {
     background-color: #3c66bb;
 }
-/* اللوقو */
+
 .logo-container{
   text-align:center;
   margin-bottom:15px;
@@ -113,22 +113,20 @@ h1 {
 .logo{
   width:120px;
 }
-/* الفورم */
+
 .login-form{
   display:flex;
   flex-direction:column;
   gap:14px;
 }
-/* زر انشاء الحساب */
+
 .signup-link{
   text-align:center;
   text-decoration:none;
   color:#598be9;
   font-size:14px;
 }
-/* =========================================
-   1. الإعدادات الأساسية والألوان (Variables)
-========================================= */
+
 :root { 
     --blue: #3B82F6; 
     --dark-blue: #1C116E;
@@ -157,9 +155,7 @@ body {
     direction: rtl; 
 }
 
-/* =========================================
-   2. التنسيقات المشتركة (البطاقات والأزرار)
-========================================= */
+
 .card { 
     width: 100%;
     max-width: 420px; 
@@ -181,7 +177,7 @@ button {
     font-weight: bold; 
     transition: all 0.3s ease;
 }
-/* تنسيق صفحة دانه */
+
 
 .D-page,
 .D-page *{
